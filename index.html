@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Navigator</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 10px;
+        }
+
+        #map {
+            height: 550px;
+            width: 100%;
+        }
+        @media (max-width: 600px) {
+            .building-panel {
+    width: 100%;
+}
+    h2 {
+        font-size: 22px;
+    }
+
+    #map {
+        height: 65vh;
+        width: 100%;
+    }
+
+    input, select, button {
+        max-width: 100%;
+        margin: 5px;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    #routeInfo {
+        font-size: 14px;
+    }
+}
+.custom-marker {
+    background: transparent;
+    border: none;
+}
+
+.building-marker {
+    font-size: 25px;
+    background: white;
+    border: 2px solid #2563eb;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.map-legend {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 12px 18px;
+    margin: 0;
+    width: fit-content;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.map-legend h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.map-legend p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+#searchSuggestions {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    z-index: 2000;
+}
+
+.search-suggestion {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.search-suggestion:hover {
+    background: #eaf2ff;
+}
+.search-container {
+    width: 90%;
+    max-width: 350px;
+    margin: 10px auto 20px;
+    position: relative;
+    text-align: center;
+}
+
+#searchBox {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.search-container button {
+    margin-top: 8px;
+    padding: 8px 18px;
+}
+
+#searchSuggestions {
+    width: 100%;
+    text-align: left;
+}
+.direction-container {
+    text-align: center;
+    padding: 10px;
+    margin: 10px auto;
+}
+
+.direction-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.direction-row label {
+    width: 45px;
+    text-align: right;
+}
+
+.direction-row select {
+    width: 160px;
+    padding: 9px;
+    border-radius: 6px;
+}
+
+.direction-container button {
+    margin-top: 8px;
+    padding: 9px 18px;
+}
+/* Compact campus navigator layout */
+
+h2 {
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+.search-container {
+    max-width: 280px;
+    margin: 5px auto 10px;
+}
+
+#searchBox {
+    padding: 7px;
+    font-size: 13px;
+}
+
+.search-container button {
+    padding: 6px 14px;
+    margin-top: 5px;
+}
+
+.direction-container {
+    padding: 4px;
+    margin: 4px auto;
+}
+
+.direction-row {
+    margin: 5px 0;
+    gap: 8px;
+}
+
+.direction-row select {
+    width: 145px;
+    padding: 6px;
+    font-size: 13px;
+}
+
+.direction-container button {
+    padding: 6px 12px;
+    margin-top: 4px;
+}
+
+#routeInfo {
+    padding: 4px !important;
+    font-size: 12px;
+}
+
+.map-legend {
+    padding: 7px 10px;
+}
+
+.map-legend h3 {
+    font-size: 14px;
+}
+
+.map-legend p {
+    font-size: 12px;
+    margin: 3px 0;
+}
+.campus-layout {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    align-items: stretch;
+}
+
+.control-panel {
+    width: 260px;
+    min-width: 220px;
+    padding: 12px;
+    background: #f5f7fa;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.control-panel h3 {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.control-panel button {
+    padding: 7px 10px;
+    margin: 4px;
+    font-size: 13px;
+}
+
+.control-panel p {
+    font-size: 12px;
+}
+
+.control-panel .search-container {
+    width: 100%;
+    margin: 5px 0;
+}
+
+.control-panel #searchBox {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.control-panel .direction-row {
+    justify-content: space-between;
+}
+
+.control-panel .direction-row select {
+    width: 145px;
+}
+
+.map-panel {
+    flex: 1;
+    min-width: 0;
+}
+
+.map-panel #map {
+    width: 100%;
+    height: 75vh;
+    min-height: 400px;
+}
+
+@media (max-width: 700px) {
+    .campus-layout {
+        flex-direction: column;
+    }
+
+    .control-panel {
+        width: 100%;
+    }
+
+    .map-panel #map {
+        height: 60vh;
+        min-height: 350px;
+    }
+}
+/* BUILDING DETAILS PANEL */
+
+.building-panel {
+    width: 230px;
+    min-width: 200px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    height: fit-content;
+}
+
+.building-panel h3 {
+    font-size: 18px;
+    margin-top: 5px;
+    color: #2563eb;
+}
+
+.building-panel p {
+    font-size: 13px;
+    color: #555;
+}
+
+#buildingSections {
+    margin-top: 15px;
+}
+
+.building-section {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #f1f5f9;
+    border-radius: 7px;
+    font-size: 14px;
+}
+    </style>
+</head>
+
+<body>
+
+    <h2>Campus Navigator</h2>
+    <div style="text-align: center; padding: 10px;">
+    <div class="campus-layout">
+
+    <!-- LEFT CONTROL PANEL -->
+    <div class="control-panel">
+
+        <div class="building-panel" id="buildingPanel">
+
+    <h3 id="buildingTitle">Select a Building</h3>
+
+    <p id="buildingDescription">
+        Click a building marker on the map to see its sections.
+    </p>
+
+    <div id="buildingSections"></div>
+
+</div>
+    <!-- RIGHT MAP PANEL -->
+    <div class="map-panel">
+</p>
+    <div id="map">
+    <div class="map-legend">
+        <h3>Campus Locations</h3>
+        <p>🚪 Main Gate</p>
+        <p>📚 Library</p>
+        <p>🍛 Canteen</p>
+        <p>🏢 Stepblock</p>
+    </div>
+</div>
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+    <script>
+
+        // Create map
+       const map = L.map('map').setView([13.9655, 75.5785], 17);
+        // Add OpenStreetMap
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+       const locations = [
+    {
+        name: "Main Gate",
+        coordinates: [13.963203, 75.579712],
+        icon: "🚪",
+        description: "JNNCE 1st gate,MBA/MCA block gate."
+    },
+    {
+        name: "Library",
+        coordinates: [13.965797, 75.577871],
+        icon: "📚",
+        description: "A place for reading, studying and accessing books.",
+
+        sections: [
+            "Book Section",
+            "Digital Library",
+            "Reading Room",
+            "Librarian Office"
+        ]
+},
+    {
+        name: "Canteen",
+        coordinates: [13.964563, 75.579001],
+        icon: "🍛",
+        description: "Campus canteen for food and refreshments."
+    },
+    {
+        name: "Stepblock",
+        coordinates: [13.964662, 75.579504],
+        icon: "🏢",
+        description: "Stepblock building for 1st year students."
+    }
+];
+const markers = [];
+
+locations.forEach(location => {
+    const marker = L.marker(location.coordinates, {
+    icon: L.divIcon({
+        className: "custom-marker",
+        html: `<div class="building-marker">${location.icon}</div>`,
+        iconSize: [35, 35],
+        iconAnchor: [17, 35]
+    })
+})
+        .addTo(map)
+        .bindPopup(`
+    <h3>${location.name}</h3>
+    <p>${location.description}</p>
+`)
+    .on("click", function() {
+    showBuildingDetails(location);
+});
+});
+
+const group = L.featureGroup(markers);
+map.fitBounds(group.getBounds(), 
+{ padding: [40, 40] });
+
+function searchLocation() {
+    const searchValue = document.getElementById("searchBox").value.toLowerCase().trim();
+
+    const foundLocation = locations.find(location =>
+        location.name.toLowerCase() === searchValue
+    );
+
+    if (foundLocation) {
+        map.setView(foundLocation.coordinates, 19);
+
+        markers.forEach(marker => {
+            if (marker.getLatLng().equals(L.latLng(foundLocation.coordinates))) {
+                marker.openPopup();
+            }
+        });
+        function showBuildingDetails(location) {
+
+    document.getElementById("buildingTitle").textContent =
+        location.icon + " " + location.name;
+
+    document.getElementById("buildingDescription").textContent =
+        location.description;
+
+    const sectionsBox = document.getElementById("buildingSections");
+
+    sectionsBox.innerHTML = "";
+
+    if (location.sections && location.sections.length > 0) {
+
+        location.sections.forEach(section => {
+
+            const item = document.createElement("div");
+
+            item.className = "building-section";
+
+            item.textContent = "📍 " + section;
+
+            sectionsBox.appendChild(item);
+
+        });
+
+    } else {
+
+        sectionsBox.textContent = "No sections added yet.";
+
+    }
+}
+        
+    } else {
+        alert("Location not found! Please check the name.");
+    }
+}
+const searchInput = document.getElementById("searchBox");
+const suggestionsBox = document.getElementById("searchSuggestions");
+
+searchInput.addEventListener("input", function() {
+    const query = this.value.toLowerCase().trim();
+
+    suggestionsBox.innerHTML = "";
+
+    if (query === "") return;
+
+    const matches = locations.filter(location =>
+        location.name.toLowerCase().includes(query)
+    );
+
+    matches.forEach(location => {
+        const item = document.createElement("div");
+        item.className = "search-suggestion";
+        item.textContent = location.icon + " " + location.name;
+
+        item.onclick = function() {
+            searchInput.value = location.name;
+            suggestionsBox.innerHTML = "";
+            searchLocation();
+        };
+
+        suggestionsBox.appendChild(item);
+    });
+});
+let routingControl = null;
+let watchId = null;
+let userMarker = null;
+let currentDestination = null;
+function getDirections() {
+    const startIndex = document.getElementById("startLocation").value;
+    const endIndex = document.getElementById("endLocation").value;
+
+    if (startIndex === endIndex) {
+        alert("Please select two different locations.");
+        return;
+    }
+
+    const start = locations[startIndex];
+    const end = locations[endIndex];
+
+    currentDestination = end.coordinates;
+
+    map.fitBounds([
+        start.coordinates,
+        end.coordinates
+    ]);
+
+    if (routingControl) {
+    map.removeControl(routingControl);
+}
+
+routingControl = L.Routing.control({
+    waypoints: [
+        L.latLng(start.coordinates),
+        L.latLng(end.coordinates)
+    ],
+    router: L.Routing.osrmv1({
+        serviceUrl: 'https://router.project-osrm.org/route/v1'
+    }),
+    lineOptions: {
+        styles: [{ color: 'blue', opacity: 0.8, weight: 6 }]
+    },
+    addWaypoints: false,
+    draggableWaypoints: false,
+    createMarker: function() {
+        return null;
+    }
+}).addTo(map);
+routingControl.on('routesfound', function(e) {
+    const route = e.routes[0];
+
+    const distance = (route.summary.totalDistance / 1000).toFixed(2);
+    const walkingSpeed = 4; // km per hour
+    const time = Math.ceil((distance / walkingSpeed) * 60);
+
+    document.getElementById("routeInfo").innerHTML =
+        "Distance: " + distance + " km<br>" +
+        "Estimated Walking Time: " + time + " minutes<br>" + "Based on a walking speed of 4 km/h";
+});
+}
+function startNavigation() {
+
+    if (!currentDestination) {
+        alert("Please select your starting point and destination, then click Get Directions first.");
+        return;
+    }
+
+    if (!navigator.geolocation) {
+        alert("GPS is not supported by this browser.");
+        return;
+    }
+
+    if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+    }
+
+    watchId = navigator.geolocation.watchPosition(
+        function(position) {
+
+            const userLocation = [
+                position.coords.latitude,
+                position.coords.longitude
+            ];
+
+            if (!userMarker) {
+                userMarker = L.circleMarker(userLocation, {
+    radius: 10,
+    color: "#ffffff",
+    weight: 3,
+    fillColor: "#1687ff",
+    fillOpacity: 1
+})
+                    .addTo(map)
+                    .bindPopup("Your Current Location");
+            } else {
+                userMarker.setLatLng(userLocation);
+            }
+
+            map.setView(userLocation, 19);
+
+        },
+
+        function(error) {
+            alert("Unable to access your location. Please allow GPS permission.");
+        },
+
+        {
+            enableHighAccuracy: true,
+            maximumAge: 3000,
+            timeout: 10000
+        }
+    );
+}
+
+function stopNavigation() {
+
+    if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+    }
+
+    if (userMarker) {
+        map.removeLayer(userMarker);
+        userMarker = null;
+    }
+}
+    </script>
+</body>
+</html>
