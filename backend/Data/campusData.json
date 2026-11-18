@@ -1,0 +1,29 @@
+
+{
+  "locations": [
+    {
+      "id": "main_gate",
+      "name": "Main Gate",
+      "coordinates": [13.963203, 75.579712],
+      "description": "JNNCE 1st gate, MBA/MCA block gate."
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "coordinates": [13.965797, 75.577871],
+      "description": "A place for reading, studying and accessing books."
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "coordinates": [13.964563, 75.579001],
+      "description": "Campus canteen for food and refreshments."
+    },
+    {
+      "id": "stepblock",
+      "name": "Stepblock",
+      "coordinates": [13.964662, 75.579504],
+      "description": "Stepblock building for 1st year students."
+    }
+  ]
+}
