@@ -331,6 +331,135 @@ h2 {
     border-radius: 7px;
     font-size: 14px;
 }
+.leaflet-routing-container {
+    display: none;
+}
+
+/* SIDEBAR MENU BUTTON */
+#menuButton {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2000;
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* SIDEBAR */
+.campus-sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 280px;
+    max-width: 85%;
+    height: 100%;
+    background: white;
+    z-index: 3000;
+    box-shadow: 3px 0 12px rgba(0,0,0,0.25);
+    padding: 18px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+}
+
+.campus-sidebar.active {
+    left: 0;
+}
+
+/* SIDEBAR HEADER */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+    font-size: 21px;
+    color: #1e40af;
+}
+
+.sidebar-header button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* SIDEBAR OPTIONS */
+.campus-sidebar > button {
+    display: block;
+    width: 100%;
+    padding: 16px 14px;
+    margin-bottom: 12px;
+    text-align: left;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #1e3a8a;
+    min-height:52px;
+}
+
+/* CAMPUS LOCATIONS INSIDE SIDEBAR */
+.campus-sidebar .map-legend {
+    position: static;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+    padding: 10px 0;
+    margin-top: 15px;
+}
+/* Hide campus locations from the map initially */
+#map .map-legend {
+    display: none;
+}
+/* MOBILE BUILDING POPUP */
+#closeBuildingPopup {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    #buildingPanel {
+        display: none;
+        position: fixed;
+        bottom: 15px;
+        left: 5%;
+        width: 90%;
+        max-height: 55vh;
+        overflow-y: auto;
+        background: white;
+        padding: 18px;
+        box-sizing: border-box;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 4000;
+    }
+
+    #buildingPanel.mobile-popup {
+        display: block;
+    }
+
+    #closeBuildingPopup {
+        display: block;
+        float: right;
+        border: none;
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 20px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+}
     </style>
 </head>
 
@@ -338,34 +467,152 @@ h2 {
 
     <h2>Campus Navigator</h2>
     <div style="text-align: center; padding: 10px;">
+        <!-- Sidebar Menu Button -->
+<button id="menuButton" 
+onclick="toggleSidebar()">
+    ☰
+</button>
+
+<!-- Sidebar -->
+<div id="campusSidebar" 
+class="campus-sidebar">
+
+    <div class="sidebar-header">
+        <h2>Campus Menu</h2>
+        <button onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <div class="sidebar-option">
+
+    <button onclick="showSidebarSection('campusLocations')">
+        📍 Campus Locations
+    </button>
+    <div id="campusLocationsContent" class="sidebar-section"></div>
+
+    <button onclick="showSidebarSection('navigationHelp')">
+        🧭 How to Navigate
+    </button>
+    <div id="navigationHelpContent" class="sidebar-section"></div>
+
+    <button onclick="showSidebarSection('aboutCampus')">
+        🏫 About JNNCE
+    </button>
+    <div id="aboutCampusContent" class="sidebar-section"></div>
+
+    <button onclick="showSidebarSection('helpSection')">
+        ℹ️ Help & Instructions
+    </button>
+    <div id="helpSectionContent" class="sidebar-section"></div>
+
+</div>
+</div>
     <div class="campus-layout">
 
     <!-- LEFT CONTROL PANEL -->
     <div class="control-panel">
 
-        <div class="building-panel" id="buildingPanel">
+        <h3>Find a Location</h3>
 
-    <h3 id="buildingTitle">Select a Building</h3>
+        <div class="search-container">
+            <input
+                type="text"
+                id="searchBox"
+                placeholder="Search campus..."
+            >
 
-    <p id="buildingDescription">
-        Click a building marker on the map to see its sections.
-    </p>
+            <button onclick="searchLocation()">Search</button>
 
-    <div id="buildingSections"></div>
+            <div id="searchSuggestions"></div>
+        </div>
+
+        <hr>
+
+        <h3>Get Directions</h3>
+
+        <div class="direction-container">
+
+    <div class="direction-row">
+        <label for="startLocation">From:</label>
+        <select id="startLocation"></select>
+    </div>
+
+    <div class="direction-row">
+        <label for="endLocation">To:</label>
+        <select id="endLocation"></select>
+    </div>
 
 </div>
+
+<button onclick="getDirections()">Get Directions</button>
+
+<button id="instructionsButton" onclick="toggleInstructions()">
+    Show Directions
+</button>
+
+<div id="routeInfo"></div>
+
+        <hr>
+
+        <h3>Navigation</h3>
+
+        <button onclick="startNavigation()">Start Navigation</button>
+
+        <button onclick="stopNavigation()">Stop Navigation</button>
+
+        <p>Select locations to see distance and walking time.</p>
+
+    </div>
+
+
+    <!-- MIDDLE BUILDING DETAILS PANEL -->
+    <div class="building-panel" id="buildingPanel">
+        <button id="closeBuildingPopup" onclick="closeBuildingPopup()">✕</button>
+
+        <h3 id="buildingTitle">Select a Building</h3>
+
+        <p id="buildingDescription">
+            Click a building marker on the map to see its sections.
+        </p>
+
+        <div id="buildingSections"></div>
+
+    </div>
+
+
     <!-- RIGHT MAP PANEL -->
     <div class="map-panel">
-</p>
-    <div id="map">
-    <div class="map-legend">
-        <h3>Campus Locations</h3>
-        <p>🚪 Main Gate</p>
-        <p>📚 Library</p>
-        <p>🍛 Canteen</p>
-        <p>🏢 Stepblock</p>
-    </div>
+
+        <div id="map">
+
+            <div class="map-legend">
+    <h3>Campus Locations</h3>
+    
+    <p>🏛️ Silver Jubilee Building</p>
+    <p>🏢 Stepblock</p>
+    <p>📚 AI & Library Building</p>
+    <p>💻 CSE Department</p>
+    <p>🤖 Data Science / Robotics</p>
+    <p>⚡ Electrical Department</p>
+    <p>🏢 Civil & Mechanical Department</p>
+    <p>💡 AICTE IDEA Lab</p>
+    <p>🏢 MCA Block</p>
+    <p>🍛 Canteen</p>
+    <p>🏦 Canara Bank</p>
+    <p>🏢 Society Office</p>
+    <p>🚌 College Bus Stand</p>
+    <p>🏏 JNNCE Cricket Ground</p>
+    <p>🏀 Basketball Court</p>
+    <p>🏟️ Pavilion</p>
+    <p>🏋️ Gym</p>
+    <p>🏠 boys Hostels</p>
+    <p>🍽️ Hostel Mess</p>
+    <p>💧 Rain Water Harvesting</p>
 </div>
+
+        </div>
+
+    </div>
+
 </div>
 </div>
 
@@ -378,13 +625,126 @@ h2 {
 
         // Create map
        const map = L.map('map').setView([13.9655, 75.5785], 17);
-        // Add OpenStreetMap
-        L.tileLayer(
-            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-            {
-                attribution: '&copy; OpenStreetMap contributors'
-            }
-        ).addTo(map);
+       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 20
+}).addTo(map);12
+// New campus road footprint
+const newRoad = [
+    [13.9670211, 75.5787388], // Top left
+    [13.9670191, 75.5787837], // Top right
+    [13.9657346, 75.5787824], // Bottom right
+    [13.9657372, 75.5787455]  // Bottom left
+];
+
+L.polygon(newRoad, {
+    color: "#bfc3c7",
+    weight: 1,
+    opacity: 1,
+    fillColor: "#e6e7e8",
+    fillOpacity: 1
+}).addTo(map).bindPopup("New Campus Road");
+// College and place labels above the roads
+        // Department of Computer Science Engineering building
+const cseBuilding = L.polygon([
+    [13.9648655, 75.5787358], // Top-left
+    [13.9648766, 75.5791321], // Top-right
+    [13.9647142, 75.5791331], // Bottom-right
+    [13.9647490, 75.5787391]  // Bottom-left
+], {
+    color: "#2563eb",
+    fillColor: "#3b82f6",
+    fillOpacity: 0.35,
+    weight: 1
+}).addTo(map);
+
+cseBuilding.bindPopup("<b>Department of Computer Science Engineering</b>");
+const ideaLab = L.polygon([
+    [13.9650939, 75.5788732], // Top left
+    [13.9650930, 75.5791247], // Top right
+    [13.9649556, 75.5790982], // Bottom right
+    [13.9649631, 75.5788431]  // Bottom left
+], {
+    color: "green",
+    fillColor: "#22c55e",
+    fillOpacity: 0.4,
+    weight: 1
+}).addTo(map);
+// Krishna Hostel building footprint
+const krishnaHostel = [
+    [13.9644904, 75.5779204], // Top left
+    [13.9644852, 75.5780193], // Top right
+    [13.9642275, 75.5780012], // Bottom right
+    [13.9642343, 75.5779016]  // Bottom left
+];
+
+L.polygon(krishnaHostel, {
+    color: "#2563eb",
+    weight: 1,
+    opacity: 1,
+    fillColor: "#93c5fd",
+    fillOpacity: 0.6
+}).addTo(map).bindPopup("KRISHNA HOSTEL");
+
+// Basketball Court footprint
+const basketballCourt = [
+    [13.9680502, 75.5781588], // Top left
+    [13.9680547, 75.5783690], // Top right
+    [13.9677935, 75.5783958], // Bottom right
+    [13.9677967, 75.5781313]  // Bottom left
+];
+
+L.polygon(basketballCourt, {
+    color: "#2563eb",
+    weight: 1,
+    opacity: 1,
+    fillColor: "#93c5fd",
+    fillOpacity: 0.6
+}).addTo(map).bindPopup("Basketball Court");
+// BCom Block footprint
+const bcomBlock = [
+    [13.9698293, 75.5770671], // Top left
+    [13.9698110, 75.5773082], // Top right
+    [13.9695713, 75.5773796], // Bottom right
+    [13.9694518, 75.5771291]  // Bottom left
+];
+
+L.polygon(bcomBlock, {
+    color: "#93c5fd",
+    weight: 2,
+    fillColor: "#93c5fd",
+    fillOpacity: 0.6
+}).addTo(map).bindPopup("BCom Block");
+// Rain Water Harvesting footprint
+const rainWaterHarvesting = [
+    [13.9631313, 75.5783173], // Top left
+    [13.9633067, 75.5785862], // Top right
+    [13.9631596, 75.5786429], // Bottom right
+    [13.9629836, 75.5784830]  // Bottom left
+];
+
+L.polygon(rainWaterHarvesting, {
+    color: "#93c5fd",
+    weight: 2,
+    fillColor: "#93c5fd",
+    fillOpacity: 0.6
+}).addTo(map).bindPopup("Rain Water Harvesting");
+// Pavilion footprint
+const pavilion = [
+    [13.9674053, 75.5785232], // Top left
+    [13.9674785, 75.5786519], // Top right
+    [13.9672378, 75.5788236], // Bottom right
+    [13.9671632, 75.5787103]  // Bottom left
+];
+
+L.polygon(pavilion, {
+    color: "#93c5fd",
+    weight: 2,
+    fillColor: "#93c5fd",
+    fillOpacity: 0.6
+}).addTo(map).bindPopup("Pavilion");
+
+ideaLab.bindPopup("AICTE IDEA Lab");
        const locations = [
     {
         name: "Main Gate",
@@ -399,25 +759,424 @@ h2 {
         description: "A place for reading, studying and accessing books.",
 
         sections: [
-            "Book Section",
-            "Digital Library",
-            "Reading Room",
-            "Librarian Office"
-        ]
-},
     {
-        name: "Canteen",
-        coordinates: [13.964563, 75.579001],
-        icon: "🍛",
-        description: "Campus canteen for food and refreshments."
+        floor: "Basement",
+        items: [
+            "Library – Lending Section",
+            "Library – General Book Bank",
+            "Library – MBA",
+            "Department of Construction and Maintenance",
+            "Department of Humanities",
+            "Centre for Innovation & Entrepreneurship (CIE)",
+            "NewAge Incubation Network Centre (NAIN)",
+            "Technology Business Incubation Centre",
+            "Soft Skill Lab 1 & 2",
+            "Computer Lab I, IV, V – CSE Department",
+            "ISE Lab-4 – IS & E Department",
+            "CAED Lab-1 & 2 – Mechanical Department",
+            "ML Lab – AI & ML Department",
+            "Library – AI & ML Department",
+            "AI & ML MOU Room"
+        ]
     },
     {
-        name: "Stepblock",
-        coordinates: [13.964662, 75.579504],
-        icon: "🏢",
-        description: "Stepblock building for 1st year students."
+        floor: "Ground Floor",
+        items: [
+            "Department of Artificial Intelligence and Machine Learning",
+            "Department of Training and Placement",
+            "Career Counselling Cell",
+            "JNNCE Alumni Association (R.) Office"
+        ]
+    },
+    {
+        floor: "First Floor",
+        items: [
+            "Placement Seminar Hall",
+            "AI Lab – AI & ML Department"
+        ]
+    },
+    {
+        floor: "Second Floor",
+        items: [
+            "VTU Valuation Centre",
+            "DL / Mathematics Lab – AI & ML Department",
+            "Library Reference Section & Digital Library",
+            "News / Magazine Section",
+            "NewGen Innovation & Entrepreneurship Development Centre (IEDC)"
+        ]
     }
+]
+},
+   {
+    name: "Canteen",
+    coordinates: [13.964563, 75.579001],
+    icon: "🍛",
+    description: "Campus canteen for food and refreshments.",
+    sections: [
+        {
+            floor: "First Floor",
+            items: ["Society (Backside)"]
+        },
+        {
+            floor: "Second Floor",
+            items: ["Canteen"]
+        },
+        {
+            floor: "Third Floor",
+            items: ["Guest House"]
+        }
+    ]
+},
+    {
+    name: "Stepblock",
+    coordinates: [13.964662, 75.579504],
+    icon: "🏢",
+    description: "Stepblock building for 1st year students.",
+    sections: [
+        {
+            floor: "Ground Floor",
+            items: [
+                "Chemistry Lab",
+                "Physics Lab",
+                "Staffroom"
+            ]
+        },
+        {
+            floor: "First Floor",
+            items: [
+                "Classrooms",
+                "Staffroom"
+            ]
+        },
+        {
+            floor: "Second Floor",
+            items: [
+                "Classrooms"
+            ]
+        }
+    ]
+},
+    {
+        name: "Krishna Hostel",
+        coordinates: [13.9643594, 75.5779606],
+        icon: "🏠",
+        description: "Krishna Hostel."
+    },
+    {
+        name: "Basketball Court",
+        coordinates: [13.9679238, 75.5782637],
+        icon: "🏀",
+        description: "Basketball court inside the campus."
+    },
+    {
+        name: "BCom Block",
+        coordinates: [13.9696659, 75.5772210],
+        icon: "🏢",
+        description: "Commerce department building."
+    },
+    {
+        name: "Rain Water Harvesting",
+        coordinates: [13.9631453, 75.5785073],
+        icon: "💧",
+        description: "Rain water harvesting facility."
+    },
+    {
+        name: "Pavilion",
+        coordinates: [13.9673212, 75.5786772],
+        icon: "🏟️",
+        description: "Campus pavilion."
+    },
+    {
+    name: "Department of Computer Science and Engineering",
+    coordinates: [13.9648013, 75.5789350],
+    icon: "💻",
+    description: "Computer Science and Engineering department.",
+    sections: [
+        {
+            floor: "Ground Floor",
+            items: [
+                "CSE Seminar Hall"
+            ]
+        },
+        {
+            floor: "First Floor",
+            items: [
+                "CSE HOD Office",
+                "Classrooms",
+                "Staff Rooms"
+            ]
+        },
+        {
+            floor: "Second Floor",
+            items: [
+                "Classrooms",
+                "Staff Rooms"
+            ]
+        },
+        {
+            floor: "Third Floor",
+            items: [
+                "Classrooms",
+                "Staff Rooms"
+            ]
+        },
+        {
+            floor: "Fourth Floor",
+            items: [
+                "Laboratories"
+            ]
+        }
+    ]
+},
+    {
+        name: "MCA Block",
+        coordinates: [13.9629451, 75.5791135],
+        icon: "🏢",
+        description: "MCA department building."
+    },
+    {
+        name: "2nd Gate",
+        coordinates: [13.9648837, 75.5799173],
+        icon: "🚪",
+        description: "Second Gate."
+    },
+    {
+        name: "3rd Gate",
+        coordinates: [13.9656841, 75.5799562],
+        icon: "🚪",
+        description: "Third Gate."
+    },
+    {
+        name: "4th Gate",
+        coordinates: [13.9669654, 75.5801506],
+        icon: "🚪",
+        description: "Fourth Gate."
+    },
+    {
+        name: "5th Gate",
+        coordinates: [13.9676868, 75.5801540],
+        icon: "🚪",
+        description: "Fifth Gate."
+    },
+    {
+        name: "Shravathi Hostel",
+        coordinates: [13.9644713, 75.5786260],
+        icon: "🏠",
+        description: "Shravathi Hostel."
+    },
+    {
+        name: "Bhadra Hostel",
+        coordinates: [13.9645028, 75.5783317],
+        icon: "🏠",
+        description: "Bhadra Hostel."
+    },
+    {
+        name: "College Bus Stand",
+        coordinates: [13.9654580, 75.5785422],
+        icon: "🚌",
+        description: "College bus boarding and departure area."
+    },
+    {
+        name: "Electrical Department",
+        coordinates: [13.9654138, 75.5789796],
+        icon: "⚡",
+        description: "Electrical and Electronics Engineering department."
+    },
+   {
+    name: "Data Science Engineering / Robotics",
+    coordinates: [13.9654453, 75.5793760],
+    icon: "🤖",
+    description: "Data Science Engineering and Robotics department.",
+    sections: [
+        {
+            floor: "Ground Floor",
+            items: ["Classrooms", "Restroom"]
+        },
+        {
+            floor: "First Floor",
+            items: ["Labs", "Staffroom"]
+        },
+        {
+            floor: "Second Floor",
+            items: ["Classrooms"]
+        }
+    ]
+},
+    {
+    name: "Silver Jubilee Building/AD Block",
+    coordinates: [13.9663782, 75.5795612],
+    icon: "🏛️",
+    description: "main administration building.",
+    sections: [
+        {
+            floor: "Ground Floor",
+            items: [
+                "Department of Electronics and Communication Engineering",
+                "Examination Centre",
+                "CCTV Control Room",
+                "class rooms"
+            ]
+        },
+        {
+            floor: "First Floor",
+            items: [
+                "Department of Electronics and Telecommunications Engineering",
+                "Administration Office",
+                "Principal Chamber",
+                "Fee Counter",
+                "Hostel Office",
+                "Transport Office",
+                "class rooms"
+            ]
+        },
+        {
+            floor: "Second Floor",
+            items: [
+                "Department of Information Science Engineering",
+                "class rooms"
+            ]
+        }
+    ]
+},
+    {
+    name: "Civil and Mechanical Department",
+    coordinates: [13.9663990, 75.5791390],
+    icon: "🏢",
+    description: "Civil and Mechanical Engineering department.",
+    sections: [
+        {
+            floor: "First Floor",
+            items: [
+                "Department of Mechanical Engineering",
+                "Department of Civil Engineering",
+                "Mechanical Engineering HOD",
+                "Civil Engineering HOD",
+                "Department Office",
+                "Metrology & Measurements Lab",
+                "Materials Testing Lab",
+                "L&T EduTech Center of Excellence",
+                "Innovation & Skill Development Laboratories",
+                "Department Library & Reading Zone",
+                "Unimech Aerospace Center of Excellence",
+                "Advanced Research Laboratories",
+                "CAED LAB-1,2,3,4",
+                "Faculty Rooms",
+                "Staff Rooms"
+            ]
+        },
+        {
+            floor: "Second Floor",
+            items: ["Classrooms"]
+        }
+    ]
+},
+    {
+        name: "Parallel Road",
+        coordinates: [13.9663887, 75.5786116],
+        icon: "🚸",
+        description: "Parallel road inside the campus."
+    },
+    {
+        name: "Gym",
+        coordinates: [13.9666671, 75.5783848],
+        icon: "🏋️",
+        description: "Gym facility inside the campus."
+    },
+    {
+        name: "Tunga Hostel",
+        coordinates: [13.9674657, 75.5778264],
+        icon: "🏠",
+        description: "Tunga Hostel."
+    },
+    {
+        name: "Hostel Mess",
+        coordinates: [13.9679210, 75.5779977],
+        icon: "🍽️",
+        description: "Hostel mess for students."
+    },
+    {
+        name: "Throwball Ground",
+        coordinates: [13.9674126, 75.5782883],
+        icon: "🏐",
+        description: "Throwball ground inside the campus."
+    },
+    {
+    name: "Sir M. Visvesvaraya Seminar Hall",
+    searchAliases: [
+    "Sir MV Seminar Hall",
+    "Sir MV",
+    "MV Seminar",
+    "Visvesvaraya Hall",
+    "Seminar Hall"
+],
+    coordinates: [13.9661541, 75.5783256],
+    icon: "🏛️",
+    description: "Seminar Hall with an additional research laboratory.",
+    sections: [
+        {
+            floor: "Main Hall",
+            items: [
+                "Industry Sponsored Research and Funded Projects Laboratory"
+            ]
+        }
+    ]
+},
+    {
+    name: "Society Office",
+    coordinates: [13.9644539, 75.5790364],
+    icon: "🏢",
+    description: "backside of the building."
+},
+{
+    name: "AICTE IDEA Lab",
+    coordinates: [13.9650324, 75.5789596],
+    icon: "💡",
+    description: "AICTE IDEA Lab at JNNCE."
+},
+{
+    name: "Backside of Mechanical Department",
+    coordinates: [13.9664228, 75.5789374],
+    icon: "🏭",
+    description: "Facilities at the backside of Mechanical Department.",
+    sections: [
+        {
+            floor: "Available Sections",
+            items: [
+                "Satish Dhawan Seminar Hall",
+                "Fluid Mechanics & Machinery Lab",
+                "Design Lab",
+                "Faculty Rooms",
+                "Staff Rooms"
+            ]
+        }
+    ]
+},
 ];
+function populateDirectionDropdowns() {
+
+    const startSelect = document.getElementById("startLocation");
+    const endSelect = document.getElementById("endLocation");
+
+    startSelect.innerHTML = "";
+    endSelect.innerHTML = "";
+
+    locations.forEach((location, index) => {
+
+        const option1 = document.createElement("option");
+        option1.value = index;
+        option1.textContent = location.name;
+
+        const option2 = document.createElement("option");
+        option2.value = index;
+        option2.textContent = location.name;
+
+        startSelect.appendChild(option1);
+        endSelect.appendChild(option2);
+
+    });
+}
+
+populateDirectionDropdowns();
 const markers = [];
 
 locations.forEach(location => {
@@ -444,55 +1203,188 @@ map.fitBounds(group.getBounds(),
 { padding: [40, 40] });
 
 function searchLocation() {
-    const searchValue = document.getElementById("searchBox").value.toLowerCase().trim();
+    const normalizeSearch = (text) =>
+    text.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-    const foundLocation = locations.find(location =>
-        location.name.toLowerCase() === searchValue
-    );
+const searchValue = normalizeSearch(
+    document.getElementById("searchBox").value
+);
+
+    let foundLocation = null;
+    let foundFloor = null;
+    let foundItem = null;
+
+    // First, search building names
+    foundLocation = locations.find(location =>
+    normalizeSearch(location.name).includes(searchValue) ||
+    (location.searchAliases || []).some(alias =>
+        normalizeSearch(alias).includes(searchValue)
+    )
+);
+
+    // If no building is found, search inside buildings
+    if (!foundLocation) {
+        for (const location of locations) {
+            if (!location.sections) continue;
+
+            for (const section of location.sections) {
+                if (typeof section === "object" && section.items) {
+                    const match = section.items.find(item =>
+                        normalizeSearch(item).includes(searchValue)
+                    );
+
+                    if (match) {
+                        foundLocation = location;
+                        foundFloor = section.floor;
+                        foundItem = match;
+                        break;
+                    }
+                }
+            }
+
+            if (foundLocation) break;
+        }
+    }
 
     if (foundLocation) {
         map.setView(foundLocation.coordinates, 19);
 
         markers.forEach(marker => {
-            if (marker.getLatLng().equals(L.latLng(foundLocation.coordinates))) {
+            if (
+                marker.getLatLng().equals(
+                    L.latLng(foundLocation.coordinates)
+                )
+            ) {
                 marker.openPopup();
             }
         });
-        function showBuildingDetails(location) {
 
-    document.getElementById("buildingTitle").textContent =
-        location.icon + " " + location.name;
+        showBuildingDetails(
+            foundLocation,
+            foundFloor,
+            foundItem
+        );
+
+    } else {
+        alert("Location not found! Please check the name.");
+    }
+}
+
+// BUILDING DETAILS FUNCTION
+function showBuildingDetails(location, selectedFloor = null, selectedItem = null) {
+    document.getElementById("buildingPanel").classList.add("mobile-popup");
+
+    let titleText = location.icon + " " + location.name;
+
+if (selectedFloor) {
+    titleText += " → " + selectedFloor;
+}
+
+if (selectedItem) {
+    titleText += " → " + selectedItem;
+}
+
+document.getElementById("buildingTitle").textContent = titleText;
 
     document.getElementById("buildingDescription").textContent =
         location.description;
 
     const sectionsBox = document.getElementById("buildingSections");
-
     sectionsBox.innerHTML = "";
 
     if (location.sections && location.sections.length > 0) {
 
-        location.sections.forEach(section => {
+        const isFloorBased = location.sections.every(
+            section => typeof section === "object" &&
+                       section.floor && Array.isArray(section.items)
+        );
 
-            const item = document.createElement("div");
+        if (isFloorBased) {
 
-            item.className = "building-section";
+            const floorButtons = document.createElement("div");
+            floorButtons.style.display = "flex";
+            floorButtons.style.flexWrap = "wrap";
+            floorButtons.style.gap = "8px";
+            floorButtons.style.marginBottom = "15px";
 
-            item.textContent = "📍 " + section;
+            const floorContent = document.createElement("div");
 
-            sectionsBox.appendChild(item);
+            function showFloor(selectedFloor, activeButton) {
 
-        });
+                floorContent.innerHTML = "";
+
+                floorButtons.querySelectorAll("button").forEach(button => {
+                    button.style.background = "#ffffff";
+                    button.style.color = "#2563eb";
+                });
+
+                activeButton.style.background = "#2563eb";
+                activeButton.style.color = "#ffffff";
+
+                const heading = document.createElement("h3");
+                heading.textContent = selectedFloor.floor;
+                heading.className = "building-floor-heading";
+
+                floorContent.appendChild(heading);
+
+                selectedFloor.items.forEach(name => {
+                    const item = document.createElement("div");
+
+                    item.className = "building-section";
+                    item.textContent = "📍 " + name;
+
+                    floorContent.appendChild(item);
+                });
+            }
+
+            location.sections.forEach((floor, index) => {
+
+                const button = document.createElement("button");
+
+                button.textContent = floor.floor;
+                button.type = "button";
+
+                button.style.padding = "9px 12px";
+                button.style.border = "1px solid #2563eb";
+                button.style.borderRadius = "8px";
+                button.style.cursor = "pointer";
+                button.style.background = "#ffffff";
+                button.style.color = "#2563eb";
+
+                button.addEventListener("click", function() {
+                    showFloor(floor, button);
+                });
+
+                floorButtons.appendChild(button);
+
+                if (index === 0) {
+                    showFloor(floor, button);
+                }
+
+            });
+
+            sectionsBox.appendChild(floorButtons);
+            sectionsBox.appendChild(floorContent);
+
+        } else {
+
+            // Existing simple sections, such as other buildings
+            location.sections.forEach(section => {
+
+                const item = document.createElement("div");
+                item.className = "building-section";
+                item.textContent = "📍 " + section;
+
+                sectionsBox.appendChild(item);
+
+            });
+
+        }
 
     } else {
 
         sectionsBox.textContent = "No sections added yet.";
 
-    }
-}
-        
-    } else {
-        alert("Location not found! Please check the name.");
     }
 }
 const searchInput = document.getElementById("searchBox");
@@ -523,10 +1415,10 @@ searchInput.addEventListener("input", function() {
         suggestionsBox.appendChild(item);
     });
 });
-let routingControl = null;
-let watchId = null;
+var routingControl = null;
+var watchid = null;
 let userMarker = null;
-let currentDestination = null;
+var currentDestination = null;
 function getDirections() {
     const startIndex = document.getElementById("startLocation").value;
     const endIndex = document.getElementById("endLocation").value;
@@ -645,6 +1537,119 @@ function stopNavigation() {
         userMarker = null;
     }
 }
-    </script>
+function toggleInstructions() {
+    const instructions = document.querySelector(".leaflet-routing-container");
+    const button = document.getElementById("instructionsButton");
+
+    if (!instructions) {
+        alert("Please click Get Directions first.");
+        return;
+    }
+
+    const isHidden = getComputedStyle(instructions).display === "none";
+
+    instructions.style.display = isHidden ? "block" : "none";
+    button.textContent = isHidden ? "Hide Directions" : "Show Directions";
+}
+    
+    // SIDEBAR FUNCTIONS
+
+function toggleSidebar() {
+    document.getElementById("campusSidebar")
+        .classList.toggle("active");
+}
+
+function showSidebarSection(section) {
+
+    // Hide all sections first
+    document.querySelectorAll(".sidebar-section").forEach(item => {
+        item.innerHTML = "";
+    });
+
+    const contentIds = {
+        campusLocations: "campusLocationsContent",
+        navigationHelp: "navigationHelpContent",
+        aboutCampus: "aboutCampusContent",
+        helpSection: "helpSectionContent"
+    };
+
+    const content = document.getElementById(contentIds[section]);
+
+    if (!content) return;
+
+    if (section === "campusLocations") {
+
+        const originalLegend = document.querySelector(".map-legend");
+
+        if (originalLegend) {
+            content.innerHTML = originalLegend.innerHTML;
+        }
+
+    }
+
+    else if (section === "navigationHelp") {
+
+        content.innerHTML = `
+            <h3>How to Navigate</h3>
+            <p>1. Select your starting location.</p>
+            <p>2. Select your destination.</p>
+            <p>3. Click Get Directions.</p>
+            <p>4. Follow the route shown on the map.</p>
+        `;
+
+    }
+
+    else if (section === "aboutCampus") {
+
+        content.innerHTML = `
+            <h3>About JNNCE</h3>
+            <p>Jawaharlal Nehru New College of Engineering.</p>
+            <p>Location: Navule, Shivamogga, Karnataka.</p>
+        `;
+
+    }
+
+    else if (section === "helpSection") {
+
+        content.innerHTML = `
+            <h3>Help & Instructions</h3>
+            <p>Search for buildings and departments.</p>
+            <p>Select floors to view available sections.</p>
+            <p>Use navigation to find locations.</p>
+        `;
+
+    }
+    else if (section === "navigationHelp") {
+        content.innerHTML = `
+            <h3>How to Navigate</h3>
+            <p>1. Select your starting location.</p>
+            <p>2. Select your destination.</p>
+            <p>3. Click Get Directions.</p>
+            <p>4. Follow the route shown on the map.</p>
+        `;
+    }
+
+    else if (section === "aboutCampus") {
+        content.innerHTML = `
+            <h3>About JNNCE</h3>
+            <p>Jawaharlal Nehru New College of Engineering.</p>
+            <p>Location: Navule, Shivamogga, Karnataka.</p>
+        `;
+    }
+
+    else if (section === "helpSection") {
+        content.innerHTML = `
+            <h3>Help & Instructions</h3>
+            <p>Search for buildings and departments.</p>
+            <p>Select floors to view available sections.</p>
+            <p>Use navigation to find locations.</p>
+        `;
+    }
+}
+function closeBuildingPopup() {
+    document.getElementById("buildingPanel")
+        .classList.remove("mobile-popup");
+}
+</script>
 </body>
 </html>
