@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice Input Test</title>
+</head>
+<body>
+    <h2>Campus Navigator - Voice Test</h2>
+
+    <button id="startBtn">Start Speaking</button>
+    <button id="stopBtn">Stop</button>
+
+    <p id="result">Your speech will appear here.</p>
+
+    <script type="module">
+        import {
+            startVoiceInput,
+            stopVoiceInput
+        } from "./voiceInput.js";
+
+        const result = document.getElementById("result");
+
+        document.getElementById("startBtn").onclick = () => {
+            result.textContent = "Listening...";
+
+            startVoiceInput(
+                (text) => {
+                    result.textContent = "You said: " + text;
+                },
+                (error) => {
+                    result.textContent = "Error: " + error;
+                }
+            );
+        };
+
+        document.getElementById("stopBtn").onclick = () => {
+            stopVoiceInput();
+        };
+    </script>
+</body>
+</html>

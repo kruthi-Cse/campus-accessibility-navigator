@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text to Speech Test</title>
+</head>
+<body>
+    <h2>Campus Navigator - Text to Speech</h2>
+
+    <button id="speakBtn">Speak Instructions</button>
+    <button id="stopBtn">Stop Speaking</button>
+
+    <script type="module">
+        import {
+            speakText,
+            stopSpeaking
+        } from "./textToSpeech.js";
+
+        document.getElementById("speakBtn").onclick = () => {
+            speakText("Welcome to Campus Navigator. Your destination is the library. Please follow the navigation instructions.");
+        };
+
+        document.getElementById("stopBtn").onclick = () => {
+            stopSpeaking();
+        };
+    </script>
+</body>
+</html>

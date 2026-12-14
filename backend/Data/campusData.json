@@ -1,29 +1,796 @@
-
 {
   "locations": [
     {
       "id": "main_gate",
       "name": "Main Gate",
-      "coordinates": [13.963203, 75.579712],
-      "description": "JNNCE 1st gate, MBA/MCA block gate."
+      "coordinates": [
+        13.963203,
+        75.579712
+      ],
+      "description": "JNNCE 1st gate,MBA/MCA block gate.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
     },
     {
       "id": "library",
       "name": "Library",
-      "coordinates": [13.965797, 75.577871],
-      "description": "A place for reading, studying and accessing books."
+      "coordinates": [
+        13.965797,
+        75.577871
+      ],
+      "description": "A place for reading, studying and accessing books.",
+      "sections": [
+        {
+          "floor": "Basement",
+          "items": [
+            "Library – Lending Section",
+            "Library – General Book Bank",
+            "Library – MBA",
+            "Department of Construction and Maintenance",
+            "Department of Humanities",
+            "Centre for Innovation & Entrepreneurship (CIE)",
+            "NewAge Incubation Network Centre (NAIN)",
+            "Technology Business Incubation Centre",
+            "Soft Skill Lab 1 & 2",
+            "Computer Lab I, IV, V – CSE Department",
+            "ISE Lab-4 – IS & E Department",
+            "CAED Lab-1 & 2 – Mechanical Department",
+            "ML Lab – AI & ML Department",
+            "Library – AI & ML Department",
+            "AI & ML MOU Room"
+          ]
+        },
+        {
+          "floor": "Ground Floor",
+          "items": [
+            "Department of Artificial Intelligence and Machine Learning",
+            "Department of Training and Placement",
+            "Career Counselling Cell",
+            "JNNCE Alumni Association (R.) Office"
+          ]
+        },
+        {
+          "floor": "First Floor",
+          "items": [
+            "Placement Seminar Hall",
+            "AI Lab – AI & ML Department"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "VTU Valuation Centre",
+            "DL / Mathematics Lab – AI & ML Department",
+            "Library Reference Section & Digital Library",
+            "News / Magazine Section",
+            "NewGen Innovation & Entrepreneurship Development Centre (IEDC)"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
     },
     {
       "id": "canteen",
       "name": "Canteen",
-      "coordinates": [13.964563, 75.579001],
-      "description": "Campus canteen for food and refreshments."
+      "coordinates": [
+        13.964563,
+        75.579001
+      ],
+      "description": "Campus canteen for food and refreshments.",
+      "sections": [
+        {
+          "floor": "First Floor",
+          "items": [
+            "Society (Backside)"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "Canteen"
+          ]
+        },
+        {
+          "floor": "Third Floor",
+          "items": [
+            "Guest House"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
     },
     {
       "id": "stepblock",
       "name": "Stepblock",
-      "coordinates": [13.964662, 75.579504],
-      "description": "Stepblock building for 1st year students."
+      "coordinates": [
+        13.964662,
+        75.579504
+      ],
+      "description": "Stepblock building for 1st year students.",
+      "sections": [
+        {
+          "floor": "Ground Floor",
+          "items": [
+            "Chemistry Lab",
+            "Physics Lab",
+            "Staffroom"
+          ]
+        },
+        {
+          "floor": "First Floor",
+          "items": [
+            "Classrooms",
+            "Staffroom"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "Classrooms"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "krishna_hostel",
+      "name": "Krishna Hostel",
+      "coordinates": [
+        13.9643594,
+        75.5779606
+      ],
+      "description": "Krishna Hostel.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "basketball_court",
+      "name": "Basketball Court",
+      "coordinates": [
+        13.9679238,
+        75.5782637
+      ],
+      "description": "Basketball court inside the campus.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "bcom_block",
+      "name": "BCom Block",
+      "coordinates": [
+        13.9696659,
+        75.577221
+      ],
+      "description": "Commerce department building.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "rain_water_harvesting",
+      "name": "Rain Water Harvesting",
+      "coordinates": [
+        13.9631453,
+        75.5785073
+      ],
+      "description": "Rain water harvesting facility.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "pavilion",
+      "name": "Pavilion",
+      "coordinates": [
+        13.9673212,
+        75.5786772
+      ],
+      "description": "Campus pavilion.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "department_of_computer_science_and_engineering",
+      "name": "Department of Computer Science and Engineering",
+      "coordinates": [
+        13.9648013,
+        75.578935
+      ],
+      "description": "Computer Science and Engineering department.",
+      "sections": [
+        {
+          "floor": "Ground Floor",
+          "items": [
+            "CSE Seminar Hall"
+          ]
+        },
+        {
+          "floor": "First Floor",
+          "items": [
+            "CSE HOD Office",
+            "Classrooms",
+            "Staff Rooms"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "Classrooms",
+            "Staff Rooms"
+          ]
+        },
+        {
+          "floor": "Third Floor",
+          "items": [
+            "Classrooms",
+            "Staff Rooms"
+          ]
+        },
+        {
+          "floor": "Fourth Floor",
+          "items": [
+            "Laboratories"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "mca_block",
+      "name": "MCA Block",
+      "coordinates": [
+        13.9629451,
+        75.5791135
+      ],
+      "description": "MCA department building.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "2nd_gate",
+      "name": "2nd Gate",
+      "coordinates": [
+        13.9648837,
+        75.5799173
+      ],
+      "description": "Second Gate.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "3rd_gate",
+      "name": "3rd Gate",
+      "coordinates": [
+        13.9656841,
+        75.5799562
+      ],
+      "description": "Third Gate.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "4th_gate",
+      "name": "4th Gate",
+      "coordinates": [
+        13.9669654,
+        75.5801506
+      ],
+      "description": "Fourth Gate.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "5th_gate",
+      "name": "5th Gate",
+      "coordinates": [
+        13.9676868,
+        75.580154
+      ],
+      "description": "Fifth Gate.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "shravathi_hostel",
+      "name": "Shravathi Hostel",
+      "coordinates": [
+        13.9644713,
+        75.578626
+      ],
+      "description": "Shravathi Hostel.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "bhadra_hostel",
+      "name": "Bhadra Hostel",
+      "coordinates": [
+        13.9645028,
+        75.5783317
+      ],
+      "description": "Bhadra Hostel.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "college_bus_stand",
+      "name": "College Bus Stand",
+      "coordinates": [
+        13.965458,
+        75.5785422
+      ],
+      "description": "College bus boarding and departure area.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "electrical_department",
+      "name": "Electrical Department",
+      "coordinates": [
+        13.9654138,
+        75.5789796
+      ],
+      "description": "Electrical and Electronics Engineering department.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "data_science_engineering_robotics",
+      "name": "Data Science Engineering / Robotics",
+      "coordinates": [
+        13.9654453,
+        75.579376
+      ],
+      "description": "Data Science Engineering and Robotics department.",
+      "sections": [
+        {
+          "floor": "Ground Floor",
+          "items": [
+            "Classrooms",
+            "Restroom"
+          ]
+        },
+        {
+          "floor": "First Floor",
+          "items": [
+            "Labs",
+            "Staffroom"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "Classrooms"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "silver_jubilee_building_ad_block",
+      "name": "Silver Jubilee Building/AD Block",
+      "coordinates": [
+        13.9663782,
+        75.5795612
+      ],
+      "description": "main administration building.",
+      "sections": [
+        {
+          "floor": "Ground Floor",
+          "items": [
+            "Department of Electronics and Communication Engineering",
+            "Examination Centre",
+            "CCTV Control Room",
+            "class rooms"
+          ]
+        },
+        {
+          "floor": "First Floor",
+          "items": [
+            "Department of Electronics and Telecommunications Engineering",
+            "Administration Office",
+            "Principal Chamber",
+            "Fee Counter",
+            "Hostel Office",
+            "Transport Office",
+            "class rooms"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "Department of Information Science Engineering",
+            "class rooms"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "civil_and_mechanical_department",
+      "name": "Civil and Mechanical Department",
+      "coordinates": [
+        13.966399,
+        75.579139
+      ],
+      "description": "Civil and Mechanical Engineering department.",
+      "sections": [
+        {
+          "floor": "First Floor",
+          "items": [
+            "Department of Mechanical Engineering",
+            "Department of Civil Engineering",
+            "Mechanical Engineering HOD",
+            "Civil Engineering HOD",
+            "Department Office",
+            "Metrology & Measurements Lab",
+            "Materials Testing Lab",
+            "L&T EduTech Center of Excellence",
+            "Innovation & Skill Development Laboratories",
+            "Department Library & Reading Zone",
+            "Unimech Aerospace Center of Excellence",
+            "Advanced Research Laboratories",
+            "CAED LAB-1,2,3,4",
+            "Faculty Rooms",
+            "Staff Rooms"
+          ]
+        },
+        {
+          "floor": "Second Floor",
+          "items": [
+            "Classrooms"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "parallel_road",
+      "name": "Parallel Road",
+      "coordinates": [
+        13.9663887,
+        75.5786116
+      ],
+      "description": "Parallel road inside the campus.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "gym",
+      "name": "Gym",
+      "coordinates": [
+        13.9666671,
+        75.5783848
+      ],
+      "description": "Gym facility inside the campus.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "tunga_hostel",
+      "name": "Tunga Hostel",
+      "coordinates": [
+        13.9674657,
+        75.5778264
+      ],
+      "description": "Tunga Hostel.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "hostel_mess",
+      "name": "Hostel Mess",
+      "coordinates": [
+        13.967921,
+        75.5779977
+      ],
+      "description": "Hostel mess for students.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "throwball_ground",
+      "name": "Throwball Ground",
+      "coordinates": [
+        13.9674126,
+        75.5782883
+      ],
+      "description": "Throwball ground inside the campus.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "sir_m_visvesvaraya_seminar_hall",
+      "name": "Sir M. Visvesvaraya Seminar Hall",
+      "coordinates": [
+        13.9661541,
+        75.5783256
+      ],
+      "description": "Seminar Hall with an additional research laboratory.",
+      "searchAliases": [
+        "Sir MV Seminar Hall",
+        "Sir MV",
+        "MV Seminar",
+        "Visvesvaraya Hall",
+        "Seminar Hall"
+      ],
+      "sections": [
+        {
+          "floor": "Main Hall",
+          "items": [
+            "Industry Sponsored Research and Funded Projects Laboratory"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "society_office",
+      "name": "Society Office",
+      "coordinates": [
+        13.9644539,
+        75.5790364
+      ],
+      "description": "backside of the building.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "aicte_idea_lab",
+      "name": "AICTE IDEA Lab",
+      "coordinates": [
+        13.9650324,
+        75.5789596
+      ],
+      "description": "AICTE IDEA Lab at JNNCE.",
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
+    },
+    {
+      "id": "backside_of_mechanical_department",
+      "name": "Backside of Mechanical Department",
+      "coordinates": [
+        13.9664228,
+        75.5789374
+      ],
+      "description": "Facilities at the backside of Mechanical Department.",
+      "sections": [
+        {
+          "floor": "Available Sections",
+          "items": [
+            "Satish Dhawan Seminar Hall",
+            "Fluid Mechanics & Machinery Lab",
+            "Design Lab",
+            "Faculty Rooms",
+            "Staff Rooms"
+          ]
+        }
+      ],
+      "accessibility": {
+        "wheelchair_accessible": null,
+        "stairs": null,
+        "shaded": null,
+        "well_lit": null,
+        "drinking_water": null,
+        "accessible_restroom": null,
+        "benches": null
+      }
     }
   ]
 }
