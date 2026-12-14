@@ -128,4 +128,14 @@
   .feature-grid {
     grid-template-columns: 1fr;
   }
+  .login-home-btn {
+  display: inline-block;
+  margin: 15px 0 0 12px;
+  padding: 13px 30px;
+  background: #173b70;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  }
 }

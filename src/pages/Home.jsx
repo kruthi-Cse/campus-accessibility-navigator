@@ -1,4 +1,4 @@
-
+import { Link } from 'react-router-dom'
 import './Home.css'
 
 function Home() {
@@ -21,6 +21,9 @@ function Home() {
           <a href="/map" className="explore-btn">
             Explore Campus →
           </a>
+          <Link to="/login" className="login-home-btn">
+           Login
+          </Link>
         </div>
 
         <div className="hero-card">
